@@ -324,8 +324,6 @@ Una vez integrados todos los módulos, ejecutar los siguientes comandos desde Gi
 
 ## 8. Pruebas de funcionamiento e integración
 
-## 8. Pruebas de funcionamiento e integración
-
 | Prueba | Resultado esperado | Estado |
 |---|---|---|
 | Ejecución del menú | Visualización de las opciones | Completado |
