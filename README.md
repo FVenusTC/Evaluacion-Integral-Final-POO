@@ -343,17 +343,10 @@ Una vez integrados todos los módulos, ejecutar los siguientes comandos desde Gi
 | Stock insuficiente | Mensaje de advertencia | Pendiente de integración |
 
 
-## 9. Almacenamiento de datos
-
-La versión propuesta por el equipo utiliza arreglos para almacenar temporalmente los productos, clientes y ventas durante la ejecución del sistema.
-
-Los datos se eliminan al finalizar la ejecución. La aceptación de este mecanismo como alternativa a JDBC o JPA deberá confirmarse con el docente.
-
-
-## 10. Video de exposición grupal
+## 9. Video de exposición grupal
 
 **Enlace de YouTube:** 
 
-## 11. Repositorio
+## 10. Repositorio
 
  
