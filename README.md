@@ -58,7 +58,7 @@ El proyecto consiste en desarrollar una aplicación en Java que permita gestiona
 
 ## 5. Desarrollo individual de los integrantes
 
-### 5.1. Integrante 1 – Donny
+### 5.1. Integrante 1 – Gaspar Araujo, Donny
 
 **Módulo: Clases y modelo del sistema**
 
@@ -227,7 +227,7 @@ La implementación de validaciones permite controlar el ingreso de datos incorre
 
 Asimismo, la separación de responsabilidades en las clases Main, MenuConsola y EntradaConsola facilita el mantenimiento del código y su posterior integración con los módulos desarrollados por los demás integrantes del equipo.
 
-### 5.3. Integrante 3 – Khate
+### 5.3. Integrante 3 – Durand Quispe, Khate
 
 **Módulo: Operaciones, arreglos y ventas**
 
@@ -266,7 +266,7 @@ Arreglos, estructuras de control, String, Math, métodos y reglas de negocio.
 
 ---
 
-### 5.4. Integrante 4 – Nombre del compañero
+### 5.4. Integrante 4 – Marticorena Colan, Fabriccio 
 
 **Módulo: Base de datos temporal mediante arreglos**
 
