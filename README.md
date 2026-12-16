@@ -227,7 +227,7 @@ La implementación de validaciones permite controlar el ingreso de datos incorre
 
 Asimismo, la separación de responsabilidades en las clases Main, MenuConsola y EntradaConsola facilita el mantenimiento del código y su posterior integración con los módulos desarrollados por los demás integrantes del equipo.
 
-### 5.3. Integrante 3 – Durand Quispe, Khate
+### 5.3. Integrante 3 – Durand Quispe, Kathleen Durand
 
 **Módulo: Operaciones, arreglos y ventas**
 
@@ -254,15 +254,23 @@ Arreglos, estructuras de control, String, Math, métodos y reglas de negocio.
 
 **Descripción del desarrollo:**
 
+El módulo de servicio contiene las reglas de negocio que conectan productos, clientes y ventas. La clase ServicioSistema no imprime en pantalla: cada método devuelve un mensaje (String) que la vista muestra al usuario, lo que separa la lógica del sistema de la interfaz.
 
+Para los productos se implementó el registro con validación de datos (nombre vacío, precio menor o igual a cero y stock negativo), la búsqueda por nombre sin distinguir mayúsculas y minúsculas mediante trim() y equalsIgnoreCase(), y el listado en orden alfabético con un ordenamiento burbuja sobre una copia del arreglo, para no alterar el orden de la base temporal. Para los clientes se implementó el registro y la búsqueda por documento.
+
+El registro de ventas valida primero todas las condiciones: que el cliente exista, que cada producto exista, que la cantidad sea mayor que cero y que el stock alcance (sumando las cantidades cuando un mismo producto aparece en varias líneas). Solo si todo es válido se calculan los subtotales (precio por cantidad) y el total, redondeado con Math.round(total * 100.0) / 100.0, se guarda la venta y recién entonces se descuenta el stock. De esta manera, una venta incorrecta nunca modifica el inventario.
 
 **Evidencias de funcionamiento:**
 
+#### Evidencia 01. Pruebas del servicio
 
+Se ejecutó el servicio con clases de prueba que reproducen el contrato del modelo y de la base temporal. Se verificó el registro de productos y clientes, las validaciones de datos, la búsqueda sin distinguir mayúsculas, el orden alfabético, una venta válida con total S/ 90.30, el rechazo por cliente o producto inexistente, cantidad cero y stock insuficiente, y que una venta fallida no descuenta stock. La integración con las clases definitivas del modelo y de la base temporal queda pendiente.
+
+![Pruebas del servicio](capturas/khate/01-pruebas-servicio.png)
 
 **Conclusión individual:**
 
-
+Con el desarrollo de ServicioSistema apliqué métodos, estructuras selectivas y repetitivas, arreglos, la clase String (trim, isEmpty, equalsIgnoreCase, compareToIgnoreCase) y la clase Math (round). Comprendí la importancia de validar todos los datos antes de modificar el inventario y de separar las reglas de negocio de la interfaz, lo que facilita la integración con los módulos de mis compañeros.
 
 ---
 
@@ -312,7 +320,7 @@ Arreglos, objetos, encapsulamiento, métodos, estructuras repetitivas y almacena
 | capturas/donny | Evidencias del integrante 1 |
 | capturas/flor | Evidencias del integrante 2 |
 | capturas/khate | Evidencias del integrante 3 |
-| capturas/integrante4 | Evidencias del integrante 4 |
+| capturas/fabriccio | Evidencias del integrante 4 |
 
 ## 7. Compilación y ejecución
 
