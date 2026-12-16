@@ -22,10 +22,10 @@ El proyecto consiste en desarrollar una aplicación en Java que permita gestiona
 
 | Integrante | Responsabilidad | Carpeta |
 |---|---|---|
-| Donny | Modelado de clases y objetos | src/modelo |
+| Gaspar Araujo, Donny | Modelado de clases y objetos | src/modelo |
 | Torres Condori, Flor de Venus | Menú de consola y validaciones | src/vista |
-| Khate | Operaciones y reglas de negocio | src/servicio |
-| Cuarto integrante | Almacenamiento temporal | src/datos |
+| Durand Quispe, Khate | Operaciones y reglas de negocio | src/servicio |
+| Marticorena Colan, Fabriccio  | Almacenamiento temporal | src/datos |
 
 ## 4. Funcionalidades
 
