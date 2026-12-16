@@ -1,0 +1,15 @@
+# Archivos compilados de Java
+*.class
+out/
+bin/
+target/
+
+# Configuracion local del editor
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
