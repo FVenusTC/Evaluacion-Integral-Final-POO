@@ -24,7 +24,7 @@ El proyecto consiste en desarrollar una aplicación en Java que permita gestiona
 |---|---|---|
 | Gaspar Araujo, Donny | Modelado de clases y objetos | src/modelo |
 | Torres Condori, Flor de Venus | Menú de consola y validaciones | src/vista |
-| Durand Quispe, Khate | Operaciones y reglas de negocio | src/servicio |
+| Durand Quispe, Kathleen Carola | Operaciones y reglas de negocio | src/servicio |
 | Marticorena Colan, Fabriccio  | Almacenamiento temporal | src/datos |
 
 ## 4. Funcionalidades
@@ -227,7 +227,7 @@ La implementación de validaciones permite controlar el ingreso de datos incorre
 
 Asimismo, la separación de responsabilidades en las clases Main, MenuConsola y EntradaConsola facilita el mantenimiento del código y su posterior integración con los módulos desarrollados por los demás integrantes del equipo.
 
-### 5.3. Integrante 3 – Durand Quispe, Kathleen Durand
+### 5.3. Integrante 3 – Durand Quispe, Kathleen Carola
 
 **Módulo: Operaciones, arreglos y ventas**
 
