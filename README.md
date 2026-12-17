@@ -48,19 +48,9 @@ El proyecto consiste en desarrollar una aplicación en Java que permita gestiona
 - GitHub.
 - Arreglos de Java.
 
-## 6. Estructura del proyecto
+## 6. Desarrollo individual de los integrantes
 
-- src/modelo: clases y entidades.
-- src/vista: interfaz de consola.
-- src/servicio: operaciones y reglas de negocio.
-- src/datos: almacenamiento temporal.
-- capturas: evidencias de funcionamiento.
-
-## 5. Desarrollo individual de los integrantes
-
-### 5.1. Integrante 1 – Gaspar Araujo, Donny
-
-5.1. Integrante 1 – Gaspar Araujo, Donny
+### 6.1. Integrante 1 – Gaspar Araujo, Donny
 
 **Módulo: Clases y modelo del sistema**
 
@@ -118,7 +108,7 @@ Con este módulo apliqué la abstracción, la herencia y el encapsulamiento para
 La separación entre `DetalleVenta` y `Venta` facilitó el cálculo de importes y la conexión con el servicio del equipo. La prueba confirmó el subtotal y el total del ejemplo utilizado.
 
 
-### 5.2. Integrante 2 – Torres Condori, Flor de Venus
+### 6.2. Integrante 2 – Torres Condori, Flor de Venus
 
 **Módulo: Menú y comunicación con el usuario**
 
@@ -154,9 +144,11 @@ La separación entre `DetalleVenta` y `Venta` facilitó el cálculo de importes 
 
 **Descripción del desarrollo:**
 
-El módulo de interfaz de consola tiene como objetivo facilitar la comunicación entre el usuario y el sistema. Se implementará un menú interactivo que permita acceder a las funcionalidades de gestión de productos, clientes y ventas.
+El módulo de interfaz de consola tiene como objetivo facilitar la comunicación entre el usuario y el sistema. Se implementó un menú interactivo que permite acceder a las funcionalidades de gestión de productos, clientes y ventas.
 
-Asimismo, se incorporarán validaciones para controlar el ingreso de datos incorrectos y evitar interrupciones durante la ejecución del programa.
+Asimismo, se incorporaron validaciones para controlar el ingreso de datos incorrectos y evitar interrupciones durante la ejecución del programa.
+
+En la integración final, MenuConsola crea un objeto ServicioSistema y, en cada opción del menú, solicita los datos al usuario, los envía al servicio y muestra por pantalla el mensaje que este devuelve.
 
 **Evidencias de funcionamiento:**
 
@@ -202,8 +194,9 @@ Se realizó una prueba ingresando los siguientes datos:
 - Stock: 10 unidades.
 
 El módulo valida y recibe correctamente los datos
-del producto, quedando pendiente su almacenamiento
-mediante la integración con la capa de servicios.
+del producto. Esta captura corresponde a la etapa de
+ingreso de datos; el registro y almacenamiento con la
+capa de servicios se muestra en la sección 6.3.
 
 ![Ingreso de producto](capturas/flor/09-registro-producto.png)
 
@@ -226,8 +219,9 @@ El módulo permite solicitar el documento del
 cliente, los nombres de los productos y las
 cantidades requeridas.
 
-El procesamiento de la venta queda pendiente
-de integración con ServicioSistema.java.
+Esta captura corresponde a la etapa de ingreso de
+datos; el procesamiento de la venta con
+ServicioSistema.java se muestra en la sección 6.3.
 
 ![Ingreso de venta](capturas/flor/11-registro-venta.png)
 
@@ -246,9 +240,9 @@ Mediante el desarrollo del módulo de interfaz de consola, logré aplicar los co
 
 La implementación de validaciones permite controlar el ingreso de datos incorrectos, evitando interrupciones durante la ejecución del programa.
 
-Asimismo, la separación de responsabilidades en las clases Main, MenuConsola y EntradaConsola facilita el mantenimiento del código y su posterior integración con los módulos desarrollados por los demás integrantes del equipo.
+Asimismo, la separación de responsabilidades en las clases Main, MenuConsola y EntradaConsola facilita el mantenimiento del código y su integración con los módulos desarrollados por los demás integrantes del equipo.
 
-### 5.3. Integrante 3 – Durand Quispe, Kathleen Carola
+### 6.3. Integrante 3 - Durand Quispe, Kathleen Carola
 
 **Módulo: Operaciones, arreglos y ventas**
 
@@ -283,19 +277,56 @@ El registro de ventas valida primero todas las condiciones: que el cliente exist
 
 **Evidencias de funcionamiento:**
 
-#### Evidencia 01. Pruebas del servicio
+#### Evidencia 01. Pruebas del servicio (previas a la integración)
 
-Se ejecutó el servicio con clases de prueba que reproducen el contrato del modelo y de la base temporal. Se verificó el registro de productos y clientes, las validaciones de datos, la búsqueda sin distinguir mayúsculas, el orden alfabético, una venta válida con total S/ 90.30, el rechazo por cliente o producto inexistente, cantidad cero y stock insuficiente, y que una venta fallida no descuenta stock. La integración con las clases definitivas del modelo y de la base temporal queda pendiente.
+Se ejecutó el servicio con clases de prueba que reproducen el contrato del modelo y de la base temporal. Se verificó el registro de productos y clientes, las validaciones de datos, la búsqueda sin distinguir mayúsculas, el orden alfabético, una venta válida con total S/ 90.30, el rechazo por cliente o producto inexistente, cantidad cero y stock insuficiente, y que una venta fallida no descuenta stock.
 
 ![Pruebas del servicio](capturas/khate/01-pruebas-servicio.png)
 
+#### Evidencia 02. Registro de productos
+
+Con el sistema integrado, se registraron los productos Teclado (S/ 0.10, stock 10) y Mouse (S/ 45.00, stock 10). El servicio valida los datos, crea el producto, lo guarda en la base temporal y devuelve el mensaje de confirmación que muestra el menú.
+
+![Registro de productos](capturas/khate/02-registro-producto.png)
+
+#### Evidencia 03. Listado de productos en orden alfabético
+
+Aunque Teclado se registró primero, el listado muestra primero Mouse y luego Teclado, porque el servicio ordena una copia del arreglo alfabéticamente con un método de comparación e intercambio.
+
+![Listado de productos](capturas/khate/03-listar-productos.png)
+
+#### Evidencia 04. Registro de un cliente
+
+Se registró al cliente Ana Perez con documento, teléfono y correo. El servicio limpia los textos con trim(), valida los datos obligatorios y guarda el cliente en la base temporal.
+
+![Registro de cliente](capturas/khate/04-registro-cliente.png)
+
+#### Evidencia 05. Registro de una venta y cálculo del total
+
+Se registró una venta para el cliente con documento 87654321: 3 unidades de Teclado (subtotal S/ 0.30) y 2 unidades de Mouse (subtotal S/ 90.00). El total, redondeado con Math.round, es S/ 90.30.
+
+![Venta con total](capturas/khate/05-venta-total.png)
+
+#### Evidencia 06. Control de stock insuficiente
+
+Se intentó vender 50 unidades de Teclado. El servicio rechazó la venta e informó que el stock disponible es 7: las 10 unidades iniciales menos las 3 vendidas en la evidencia anterior, lo que comprueba que el stock se descuenta después de cada venta.
+
+![Stock insuficiente](capturas/khate/06-stock-insuficiente.png)
+
+#### Evidencia 07. Búsqueda de producto por nombre
+
+Se buscó el producto escribiendo " TECLADO " con espacios y en mayúsculas. El servicio limpia el texto con trim() y compara con equalsIgnoreCase(), por lo que encuentra el producto Teclado.
+
+![Búsqueda de producto](capturas/khate/07-busqueda-producto.png)
+
+
 **Conclusión individual:**
 
-Con el desarrollo de ServicioSistema apliqué métodos, estructuras selectivas y repetitivas, arreglos, la clase String (trim, isEmpty, equalsIgnoreCase, compareToIgnoreCase) y la clase Math (round). Comprendí la importancia de validar todos los datos antes de modificar el inventario y de separar las reglas de negocio de la interfaz, lo que facilita la integración con los módulos de mis compañeros.
+Con el desarrollo de ServicioSistema apliqué métodos, estructuras selectivas y repetitivas, arreglos, la clase String (trim, isEmpty, equalsIgnoreCase, compareToIgnoreCase) y la clase Math (round). Comprendí la importancia de validar todos los datos antes de modificar el inventario y de separar las reglas de negocio de la interfaz, lo que permitió integrar el servicio con el modelo, la base temporal y el menú sin cambiar la lógica de negocio.
 
 ---
 
-### 5.4. Integrante 4 – Marticorena Colan, Fabriccio 
+### 6.4. Integrante 4 - Marticorena Colan, Fabriccio 
 
 **Módulo: Base de datos temporal mediante arreglos**
 
@@ -319,18 +350,33 @@ Arreglos, objetos, encapsulamiento, métodos, estructuras repetitivas y almacena
 
 **Descripción del desarrollo:**
 
+Se implementó la clase BaseDatosTemporal, que simula una base de datos en memoria mediante arreglos de tamaño fijo. Se declararon tres arreglos de 100 posiciones, uno para Producto, otro para Cliente y otro para Venta, y un contador independiente para cada uno, que indica cuántas posiciones están ocupadas.
 
+Los métodos agregarProducto, agregarCliente y agregarVenta guardan el objeto en la siguiente posición libre e incrementan el contador. Antes de insertar se comprueba que el objeto no sea nulo y que el arreglo no esté lleno; si llegó al límite de 100 registros, se muestra un aviso y no se sobrescriben datos. Los métodos getCantidad devuelven los contadores y los métodos getProducto, getCliente y getVenta recuperan el elemento de una posición, devolviendo null si el índice no es válido. Además, se incluyeron métodos de búsqueda de productos por nombre y de clientes por documento, que limpian el texto con trim() y comparan sin distinguir mayúsculas y minúsculas.
+
+La capa de servicio utiliza estos métodos para registrar, contar y recuperar productos, clientes y ventas. Los datos se mantienen mientras el programa está abierto y se pierden al cerrarlo, por tratarse de un almacenamiento temporal.
 
 **Evidencias de funcionamiento:**
 
+#### Evidencia 01. Almacenamiento y recuperación de datos
+
+Con el sistema integrado se registraron productos y un cliente, y luego se listaron los productos. Los datos guardados en los arreglos de BaseDatosTemporal se recuperan correctamente mientras el programa está abierto.
+
+![Almacenamiento y recuperación](capturas/fabriccio/01-almacenamiento.png)
+
+#### Evidencia 02. Control de la capacidad de los arreglos
+
+Se registraron 100 productos, que llenan el arreglo, y se intentó registrar el producto 101. La base temporal mostró un aviso de que se llegó al límite y no se sobrescribieron datos: los 100 productos siguen guardados.
+
+![Límite de capacidad](capturas/fabriccio/02-limite-capacidad.png)
 
 **Conclusión individual:**
 
-
+Con el desarrollo de BaseDatosTemporal apliqué arreglos, contadores, estructuras selectivas y repetitivas, y encapsulamiento mediante atributos privados y métodos de acceso. Comprendí la importancia de controlar la capacidad de los arreglos para no perder datos y de mantener un contador por cada arreglo. Esta clase permitió que el servicio guarde y recupere información sin conocer cómo se almacena, lo que facilita el mantenimiento del sistema.
 
 ---
 
-## 6. Estructura del proyecto
+## 7. Estructura del proyecto
 
 | Carpeta | Descripción |
 |---|---|
@@ -343,15 +389,17 @@ Arreglos, objetos, encapsulamiento, métodos, estructuras repetitivas y almacena
 | capturas/khate | Evidencias del integrante 3 |
 | capturas/fabriccio | Evidencias del integrante 4 |
 
-## 7. Compilación y ejecución
+## 8. Compilación y ejecución
 
 Una vez integrados todos los módulos, ejecutar los siguientes comandos desde Git Bash:
 
-`javac -d out src/modelo/*.java src/datos/*.java src/servicio/*.java src/vista/*.java`
+`javac -encoding UTF-8 -d out src/modelo/*.java src/datos/*.java src/servicio/*.java src/vista/*.java`
 
 `java -cp out vista.Main`
 
-## 8. Pruebas de funcionamiento e integración
+**Nota:** el almacenamiento es temporal. Los datos se guardan en arreglos mientras el programa está abierto y se pierden al cerrarlo.
+
+## 9. Pruebas de funcionamiento e integración
 
 | Prueba | Resultado esperado | Estado |
 |---|---|---|
@@ -363,18 +411,17 @@ Una vez integrados todos los módulos, ejecutar los siguientes comandos desde Gi
 | Ingreso de datos del cliente | Recepción de datos válidos | Completado |
 | Ingreso de datos de una venta | Recepción de productos y cantidades | Completado |
 | Salida del sistema | Cierre correcto del programa | Completado |
-| Registro y almacenamiento de productos | Producto almacenado correctamente | Pendiente de integración |
-| Búsqueda de productos | Producto encontrado | Pendiente de integración |
-| Registro y almacenamiento de clientes | Cliente almacenado correctamente | Pendiente de integración |
-| Procesamiento de ventas | Venta registrada correctamente | Pendiente de integración |
-| Stock insuficiente | Mensaje de advertencia | Pendiente de integración |
+| Registro y almacenamiento de productos | Producto almacenado correctamente | Completado |
+| Búsqueda de productos | Producto encontrado | Completado |
+| Registro y almacenamiento de clientes | Cliente almacenado correctamente | Completado |
+| Procesamiento de ventas | Venta registrada correctamente | Completado |
+| Stock insuficiente | Mensaje de advertencia | Completado |
 
-
-## 9. Video de exposición grupal
+## 10. Video de exposición grupal
 
 **Enlace de YouTube:** 
 
-## 10. Repositorio
+## 11. Repositorio
 
 https://github.com/FVenusTC/Evaluacion-Integral-Final-POO.git
 
