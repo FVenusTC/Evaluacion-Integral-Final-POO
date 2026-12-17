@@ -95,8 +95,6 @@ Desarrollé el paquete `modelo` para representar las entidades del sistema. La c
 
 `DetalleVenta` relaciona un producto con su cantidad, conserva el precio unitario y calcula el subtotal. `Venta` agrupa al cliente, la fecha y un arreglo de detalles, y redondea el total a dos decimales. Los constructores adicionales permiten conectar el modelo con `ServicioSistema`.
 
-El [esquema de relaciones](src/modelo/README.md) resume la herencia y las asociaciones entre las clases.
-
 **Conclusión individual:**
 
 Con este módulo apliqué la abstracción, la herencia y el encapsulamiento para organizar los datos de productos y clientes. La sobrescritura de `mostrarResumen()` permitió obtener resúmenes específicos para cada tipo de registro.
