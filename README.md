@@ -60,42 +60,63 @@ El proyecto consiste en desarrollar una aplicación en Java que permita gestiona
 
 ### 5.1. Integrante 1 – Gaspar Araujo, Donny
 
+5.1. Integrante 1 – Gaspar Araujo, Donny
+
 **Módulo: Clases y modelo del sistema**
 
 **Responsabilidades asignadas:**
 
-- Crear la clase abstracta Registro.
-- Implementar las clases Producto y Cliente.
-- Implementar las clases DetalleVenta y Venta.
-- Aplicar encapsulamiento mediante atributos privados.
-- Implementar constructores, getters y setters.
-- Aplicar herencia, sobrescritura y polimorfismo.
-- Implementar validaciones de los atributos.
+- Crear la clase abstracta `Registro` e implementar `Producto` y `Cliente`.
+- Implementar `DetalleVenta` y `Venta` para representar los productos vendidos y sus importes.
+- Aplicar encapsulamiento, herencia, sobrescritura y polimorfismo.
+- Incorporar constructores, métodos de acceso y validaciones de atributos.
 
 **Archivos asignados:**
 
-- `src/modelo/Registro.java`
-- `src/modelo/Producto.java`
-- `src/modelo/Cliente.java`
-- `src/modelo/DetalleVenta.java`
-- `src/modelo/Venta.java`
+- [Registro.java](src/modelo/Registro.java)
+- [Producto.java](src/modelo/Producto.java)
+- [Cliente.java](src/modelo/Cliente.java)
+- [DetalleVenta.java](src/modelo/DetalleVenta.java)
+- [Venta.java](src/modelo/Venta.java)
 
 **Conceptos aplicados:**
 
-Clases, objetos, encapsulamiento, herencia, clases abstractas y polimorfismo.
+- Clases y objetos.
+- Encapsulamiento mediante atributos privados y métodos de acceso.
+- Herencia y clases abstractas con `Registro`.
+- Sobrescritura y polimorfismo con `mostrarResumen()`.
+- Validación de datos, arreglos y operaciones con `Math.round`.
 
 **Descripción del desarrollo:**
 
+Desarrollé el paquete `modelo` para representar las entidades del sistema. La clase abstracta `Registro` reúne el identificador y el nombre comunes. `Producto` y `Cliente` heredan esos atributos e implementan su propia versión de `mostrarResumen()`.
 
+`Producto` incorpora el precio y el stock. `Cliente` almacena el documento, el teléfono y el correo. Los constructores y métodos de modificación validan los datos obligatorios y los valores numéricos.
+
+`DetalleVenta` relaciona un producto con su cantidad, conserva el precio unitario y calcula el subtotal. `Venta` agrupa al cliente, la fecha y un arreglo de detalles, y redondea el total a dos decimales. Los constructores adicionales permiten conectar el modelo con `ServicioSistema`.
+
+El [esquema de relaciones](src/modelo/README.md) resume la herencia y las asociaciones entre las clases.
 
 **Evidencias de funcionamiento:**
 
+#### Evidencia 01. Compilación del modelo
 
+La captura muestra la clase `Venta` y la compilación de los archivos del paquete `modelo` sin errores visibles.
+
+![Compilación del modelo y clase Venta](capturas/donny/Evidencia_Venta_Compilacion.png)
+
+#### Evidencia 02. Prueba de venta
+
+La prueba crea un producto y un cliente, registra dos unidades de un cuaderno a S/ 12.50 cada una y muestra un subtotal y un total de S/ 25.00.
+
+![Ejecución de la prueba de venta](capturas/donny/Evidencia_Prueba_Venta.png)
 
 **Conclusión individual:**
 
+Con este módulo apliqué la abstracción, la herencia y el encapsulamiento para organizar los datos de productos y clientes. La sobrescritura de `mostrarResumen()` permitió obtener resúmenes específicos para cada tipo de registro.
 
----
+La separación entre `DetalleVenta` y `Venta` facilitó el cálculo de importes y la conexión con el servicio del equipo. La prueba confirmó el subtotal y el total del ejemplo utilizado.
+
 
 ### 5.2. Integrante 2 – Torres Condori, Flor de Venus
 
