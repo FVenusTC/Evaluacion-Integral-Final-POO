@@ -6,6 +6,7 @@ import modelo.DetalleVenta;
 import modelo.Producto;
 import modelo.Venta;
 
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
@@ -15,6 +16,9 @@ import java.util.Locale;
  * Los datos se guardan en BaseDatosTemporal (arreglos).
  */
 public class ServicioSistema {
+
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final BaseDatosTemporal baseDatos;
 
@@ -40,7 +44,12 @@ public class ServicioSistema {
         }
 
         int id = baseDatos.getCantidadProductos() + 1;
-        Producto producto = new Producto(id, nombre, precio, stock);
+        Producto producto;
+        try {
+            producto = new Producto(id, nombre, precio, stock);
+        } catch (IllegalArgumentException e) {
+            return "Error: datos de producto invalidos. Revise nombre, precio y stock.";
+        }
 
         if (!baseDatos.agregarProducto(producto)) {
             return "Error: no hay espacio para registrar mas productos.";
@@ -123,8 +132,15 @@ public class ServicioSistema {
             return "Error: el documento del cliente no puede estar vacio.";
         }
 
+        // El modelo valida telefono y correo y lanza IllegalArgumentException
         int id = baseDatos.getCantidadClientes() + 1;
-        Cliente cliente = new Cliente(id, nombre, documento, telefono, correo);
+        Cliente cliente;
+        try {
+            cliente = new Cliente(id, nombre, documento, telefono, correo);
+        } catch (IllegalArgumentException e) {
+            return "Error: datos de cliente invalidos. El telefono no puede estar vacio "
+                    + "y el correo debe tener formato nombre@dominio.";
+        }
 
         if (!baseDatos.agregarCliente(cliente)) {
             return "Error: no hay espacio para registrar mas clientes.";
@@ -207,17 +223,24 @@ public class ServicioSistema {
         // 3. Calcular subtotales y total
         DetalleVenta[] detalles = new DetalleVenta[lineas];
         double total = 0;
-        for (int i = 0; i < lineas; i++) {
-            double precioUnitario = productos[i].getPrecio();
-            double subtotal = precioUnitario * cantidades[i];
-            detalles[i] = new DetalleVenta(productos[i], cantidades[i], precioUnitario, subtotal);
-            total += subtotal;
-        }
-        total = Math.round(total * 100.0) / 100.0;
-
-        // 4. Guardar la venta; si no hay espacio, no se toca el stock
+        Venta venta;
         int id = baseDatos.getCantidadVentas() + 1;
-        Venta venta = new Venta(id, cliente, detalles, total);
+        try {
+            for (int i = 0; i < lineas; i++) {
+                double precioUnitario = productos[i].getPrecio();
+                double subtotal = precioUnitario * cantidades[i];
+                detalles[i] = new DetalleVenta(productos[i], cantidades[i], precioUnitario, subtotal);
+                total += subtotal;
+            }
+            total = Math.round(total * 100.0) / 100.0;
+
+            // 4. Crear la venta (el modelo valida que total coincida con los detalles)
+            venta = new Venta(id, cliente, detalles, total);
+        } catch (IllegalArgumentException e) {
+            return "Error: no se pudo armar la venta con los datos ingresados.";
+        }
+
+        // Guardar la venta; si no hay espacio, no se toca el stock
 
         if (!baseDatos.agregarVenta(venta)) {
             return "Error: no hay espacio para registrar mas ventas.";
@@ -249,7 +272,7 @@ public class ServicioSistema {
     private String resumenVenta(Venta venta) {
         StringBuilder texto = new StringBuilder();
         texto.append("Venta #").append(venta.getId())
-             .append(" | Fecha: ").append(venta.getFecha())
+             .append(" | Fecha: ").append(venta.getFecha().format(FORMATO_FECHA))
              .append(" | Cliente: ").append(venta.getCliente().getNombre())
              .append(" (").append(venta.getCliente().getDocumento()).append(")");
 
