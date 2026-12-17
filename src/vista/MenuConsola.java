@@ -1,11 +1,15 @@
 package vista;
 
+import servicio.ServicioSistema;
+
 public class MenuConsola {
 
     private final EntradaConsola entrada;
+    private final ServicioSistema servicio;
 
     public MenuConsola() {
         entrada = new EntradaConsola();
+        servicio = new ServicioSistema();
     }
 
     public void iniciar() {
@@ -25,7 +29,7 @@ public class MenuConsola {
                     break;
 
                 case 2:
-                    System.out.println("Listado de productos - pendiente de integracion.");
+                    System.out.println(servicio.listarProductos());
                     break;
 
                 case 3:
@@ -45,7 +49,7 @@ public class MenuConsola {
                     break;
 
                 case 7:
-                    System.out.println("Listado de ventas - pendiente de integracion.");
+                    System.out.println(servicio.listarVentas());
                     break;
 
                 case 0:
@@ -84,11 +88,7 @@ public class MenuConsola {
             "Stock: ", 0, Integer.MAX_VALUE
         );
 
-        System.out.println("Datos recibidos correctamente.");
-        System.out.println("Producto: " + nombre);
-        System.out.println("Precio: S/ " + precio);
-        System.out.println("Stock: " + stock);
-        System.out.println("Registro pendiente de integracion.");
+        System.out.println(servicio.registrarProducto(nombre, precio, stock));
     }
 
     private void buscarProducto() {
@@ -97,8 +97,7 @@ public class MenuConsola {
             "Nombre del producto: "
         );
 
-        System.out.println("Producto a buscar: " + nombre);
-        System.out.println("Busqueda pendiente de integracion.");
+        System.out.println(servicio.buscarProductoPorNombre(nombre));
     }
 
     private void registrarCliente() {
@@ -110,12 +109,9 @@ public class MenuConsola {
         String telefono = entrada.leerTexto("Telefono: ");
         String correo = entrada.leerTexto("Correo: ");
 
-        System.out.println("Datos recibidos correctamente.");
-        System.out.println("Cliente: " + nombre);
-        System.out.println("Documento: " + documento);
-        System.out.println("Telefono: " + telefono);
-        System.out.println("Correo: " + correo);
-        System.out.println("Registro pendiente de integracion.");
+        System.out.println(
+            servicio.registrarCliente(nombre, documento, telefono, correo)
+        );
     }
 
     private void buscarCliente() {
@@ -124,8 +120,7 @@ public class MenuConsola {
             "Documento del cliente: "
         );
 
-        System.out.println("Documento a buscar: " + documento);
-        System.out.println("Busqueda pendiente de integracion.");
+        System.out.println(servicio.buscarCliente(documento));
     }
 
     private void registrarVenta() {
@@ -156,14 +151,8 @@ public class MenuConsola {
             );
         }
 
-        System.out.println("\nCliente: " + documento);
-
-        for (int i = 0; i < cantidadProductos; i++) {
-            System.out.println(
-                productos[i] + " - Unidades: " + cantidades[i]
-            );
-        }
-
-        System.out.println("Venta pendiente de integracion.");
+        System.out.println(
+            servicio.registrarVenta(documento, productos, cantidades)
+        );
     }
 }
