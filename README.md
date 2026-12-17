@@ -419,7 +419,7 @@ Una vez integrados todos los módulos, ejecutar los siguientes comandos desde Gi
 
 ## 10. Video de exposición grupal
 
-**Enlace de YouTube:** 
+**Enlace de YouTube:** https://youtu.be/AViH1D4c2ss 
 
 ## 11. Repositorio
 
